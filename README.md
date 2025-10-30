@@ -13,6 +13,7 @@
 1. 为兼容 X86 和 64位电脑 该工程打包时需要使用32位python 此项目用的 C:/Users/Administrator/AppData/Local/Programs/Python/Python38-32/python.exe -m PyInstaller --clean main.spec
 2. 项目中用到了mysql 引用的是 pymysql， 注意不要使用 mysql.connect 打包时容易出现问题，导致打包生成的 exe 无法运行
 3. 该项目使用 pyinstaller 进行打包，打包时需要 main.py(主要程序) main.spec(打包时需要的文件) icon.ico(程序图标 需使用ico) 三个文件需在同一目录下，使用如下命令进行打包
+4. 使用前需要先在数据库中创建表 sign_record
 
 ```shell
 C:/Users/Administrator/AppData/Local/Programs/Python/Python38-32/python.exe -m PyInstaller --clean main.spec
