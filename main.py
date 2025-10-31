@@ -454,7 +454,7 @@ class SignInReminder(QtWidgets.QWidget):
                             self.logger.info(f"找到员工信息: 员工号={emp_no}, 姓名={emp_name}")
                         else:
                             self.logger.warning(f"未找到员工号对应的员工: {emp_no}")
-                            self.show_warning_message("警告", "员工号异常 未找到对应的员工")
+                            self.show_warning_message("警告", "员工号错误 员工号为四位数字")
                             # QtWidgets.QMessageBox.warning(self, "警告", "员工号异常 未找到对应的员工")
                             return
             except Exception as e:
@@ -464,7 +464,7 @@ class SignInReminder(QtWidgets.QWidget):
 
             if not emp_name:
                 self.logger.warning(f"员工姓名为空: {emp_no}")
-                self.show_warning_message("警告", "员工号异常 未找到对应的员工")
+                self.show_warning_message("警告", "员工号错误 员工号为四位数字")
                 # QtWidgets.QMessageBox.warning(self, "警告", "员工号异常 未找到对应的员工")
                 return
 
