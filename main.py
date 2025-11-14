@@ -313,11 +313,15 @@ class SignInReminder(QtWidgets.QWidget):
             raise
 
     def get_ip(self):
-        """获取本机IP地址"""
+        """可靠获取本机局域网IP地址（非 127.0.0.1）"""
         try:
-            hostname = socket.gethostname()
-            ip = socket.gethostbyname(hostname)
-            self.logger.debug(f"获取到IP地址: {ip}")
+            # 创建一个 UDP socket（不会真正发送数据）
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+                # 连接到一个外部地址（如 Google DNS 或任意公网 IP）
+                # 系统会自动选择默认路由的网卡，并返回其本地 IP
+                s.connect(("8.8.8.8", 80))
+                ip = s.getsockname()[0]
+            self.logger.info(f"获取到IP地址: {ip}")
             return ip
         except Exception as e:
             self.logger.error(f"获取IP地址失败: {str(e)}")
